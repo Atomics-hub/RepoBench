@@ -1,0 +1,43 @@
+name: RepoBench
+description: Benchmark AI coding agents on your own repo in GitHub Actions.
+author: Atomics Hub
+branding:
+  icon: activity
+  color: blue
+inputs:
+  task:
+    description: Path to the RepoBench task YAML file.
+    required: true
+  agents:
+    description: Comma-separated agent list, such as "codex,claude".
+    required: true
+  config:
+    description: Path to .repobench.yml.
+    required: false
+    default: .repobench.yml
+  working-directory:
+    description: Repository directory to run RepoBench from.
+    required: false
+    default: .
+  extra-args:
+    description: Extra arguments passed to "repobench run".
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Install RepoBench action dependencies
+      shell: bash
+      run: |
+        cd "$GITHUB_ACTION_PATH"
+        npm ci
+        npm run build
+    - name: Run RepoBench
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        node "$GITHUB_ACTION_PATH/dist/cli.js" run \
+          --config "${{ inputs.config }}" \
+          --task "${{ inputs.task }}" \
+          --agents "${{ inputs.agents }}" \
+          ${{ inputs.extra-args }}

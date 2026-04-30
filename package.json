@@ -1,0 +1,51 @@
+{
+  "name": "repobench",
+  "version": "0.1.0",
+  "description": "Benchmark AI coding agents on your own repo. Locally. Reproducibly. In CI.",
+  "type": "module",
+  "bin": {
+    "repobench": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "examples",
+    "scripts",
+    "tests/fixtures",
+    "README.md",
+    "LICENSE",
+    "action.yml"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "dev": "tsx src/cli.ts",
+    "demo": "npm run build && node scripts/create-demo-report.mjs",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "ai",
+    "coding-agent",
+    "benchmark",
+    "ci",
+    "codex",
+    "claude",
+    "cursor",
+    "copilot"
+  ],
+  "author": "Atomics Hub",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
