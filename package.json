@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "Benchmark AI coding agents on your own repo. Locally. Reproducibly. In CI.",
   "type": "module",
+  "homepage": "https://github.com/Atomics-hub/RepoBench#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Atomics-hub/RepoBench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Atomics-hub/RepoBench/issues"
+  },
   "bin": {
     "repobench": "./dist/cli.js"
   },

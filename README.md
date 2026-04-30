@@ -133,7 +133,7 @@ There is also a real local-agent bakeoff report from this machine using Codex an
 ## GitHub Action
 
 ```yaml
-- uses: atomics-hub/repobench-action@v1
+- uses: Atomics-hub/RepoBench@v1
   with:
     task: .repobench/tasks/sample.yml
     agents: codex,claude
