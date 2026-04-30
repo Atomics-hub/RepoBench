@@ -12,7 +12,7 @@
     "url": "https://github.com/Atomics-hub/RepoBench/issues"
   },
   "bin": {
-    "repobench": "./dist/cli.js"
+    "repobench": "dist/cli.js"
   },
   "files": [
     "dist",
